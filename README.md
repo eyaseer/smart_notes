@@ -296,3 +296,4 @@ AI Smart Notes - A student-friendly note-taking application built with Flutter.
 ---
 
 **Last Updated**: December 2024
+# smart_notes
