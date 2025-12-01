@@ -1,0 +1,101 @@
+# Android SDK সেটআপ - দ্রুত রেফারেন্স
+
+## একটি কমান্ডে সবকিছু
+
+```bash
+sudo apt update && sudo apt install -y android-sdk android-sdk-platform-tools android-sdk-build-tools && echo 'export ANDROID_HOME=/usr/lib/android-sdk' >> ~/.bashrc && source ~/.bashrc && flutter doctor
+```
+
+---
+
+## স্টেপ বাই স্টেপ (নতুনদের জন্য)
+
+### Step 1: আপডেট করুন
+```bash
+sudo apt update
+```
+
+### Step 2: Android SDK ইনস্টল করুন
+```bash
+sudo apt install -y android-sdk android-sdk-platform-tools android-sdk-build-tools
+```
+
+ইনস্টলেশন সময়: ৫-১০ মিনিট
+
+### Step 3: পরিবেশ ভেরিয়েবল সেট করুন
+```bash
+echo 'export ANDROID_HOME=/usr/lib/android-sdk' >> ~/.bashrc
+source ~/.bashrc
+```
+
+### Step 4: যাচাই করুন
+```bash
+flutter doctor
+```
+
+আউটপুট:
+```
+[✓] Android toolchain - develop for Android devices
+```
+
+---
+
+## APK বিল্ড করুন
+
+```bash
+cd /home/md-eyaseer-arafat/Apps/ai_smart_notes
+flutter clean
+flutter pub get
+flutter build apk --release
+```
+
+আউটপুট: `build/app/outputs/flutter-apk/app-release.apk`
+
+---
+
+## সমস্যা হলে
+
+### সমস্যা 1: `export` কমান্ড কাজ করছে না
+```bash
+# কম্পিউটার রিস্টার্ট করুন বা নতুন টার্মিনাল খুলুন
+source ~/.bashrc
+```
+
+### সমস্যা 2: Permission Denied
+```bash
+sudo apt install -y android-sdk
+```
+
+### সমস্যা 3: ANDROID_HOME still not found
+```bash
+# যাচাই করুন
+echo $ANDROID_HOME
+# হওয়া উচিত: /usr/lib/android-sdk
+
+# যদি খালি থাকে:
+export ANDROID_HOME=/usr/lib/android-sdk
+```
+
+---
+
+## মনে রাখার বিষয়
+
+- ✓ প্রথমবার ইনস্টল ১০ মিনিট সময় লাগতে পারে
+- ✓ ইন্টারনেট সংযোগ প্রয়োজন
+- ✓ Sudo পাসওয়ার্ড লাগতে পারে
+- ✓ প্রজেক্ট সাইজ ৫০-১০০ MB পর্যন্ত হতে পারে
+
+---
+
+## প্রয়োজনীয় লিঙ্ক
+
+- [Android Studio](https://developer.android.com/studio)
+- [Flutter Docs](https://flutter.dev/docs)
+- [Gradle](https://gradle.org/)
+
+---
+
+**সাহায্য লাগলে চালান:**
+```bash
+flutter doctor -v
+```
